@@ -21,8 +21,6 @@ jobs:
       - name: checkout
         uses: actions/checkout@v6
         with:
-          sparse-checkout: |
-            META-INF
           path: 'meta'
 
       - name: prepare 7-Zip
