@@ -124,7 +124,7 @@ people who prefer the traditional way (or for servers that don't allow mods).
 6. Download the files from the release it creates (or from the workflow run's
    artifacts).
 
-### Using a build.sh linux helper script
+### Using a `build.sh` linux helper script
 
 Requirements: 7zip
 
@@ -134,7 +134,7 @@ Requirements: 7zip
 3. Replace `pack.png` with your own 128×128 icon.
 4. Edit the three meta files from the section above:
    - give your mod a unique `id` / `modId`, a name, author, and description;
-5. Run 
+5. Run './build.sh --version=<your version>' in console from the repo root folder
 
 You don't need any tools installed on your own computer — GitHub does the zipping for you.
 
