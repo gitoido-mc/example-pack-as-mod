@@ -1,25 +1,7 @@
 # Pack as Mod
 
-A tiny, no-code template that turns one Minecraft folder into a **mod** which is both a
-resource pack *and* a data pack at the same time.
-
----
-
-## The idea in 30 seconds
-
-Normally you install these in two different places:
-
-- Resource packs: **Options → Resource Packs**
-- Data packs: a separate folder inside each individual world
-
-A **hybrid pack** is just one folder that holds *both* halves together an `assets/`
-folder (the looks) and a `data/` folder (the behaviour), with one `pack.mcmeta` file
-describing the whole thing.
-
-**Packing it "as a mod"** means zipping that folder up with a couple of small text files
-that say "I am a Fabric/NeoForge mod". Mod loaders then load it automatically, so
-players don't have to fiddle with two different menus. You get one file to download and
-one thing to install.
+A tiny, no-code template that turns one Minecraft folder into a mod which is both a
+resource pack and a data pack at the same time.
 
 ---
 
@@ -60,7 +42,7 @@ change much here.
 ```
 
 - `pack_format` / `supported_formats` tell Minecraft which game versions this pack
-  works with. The numbers here target **1.21.1**.
+  works with. The numbers here target `1.21.1`.
 - `description` is the text players see in the pack list.
 - `${VERSION}` is a placeholder that gets replaced with a real version number when the
   files are built (see below).
@@ -80,7 +62,7 @@ change much here.
 }
 ```
 
-- `id` is the mod's unique name. **Change this** to something unique for your pack.
+- `id` is the mod's unique name. Change this to something unique for your pack.
 - `name`, `description`, `authors` are what players see.
 - `depends` lists other mods this needs. `fabric-resource-loader-v0` (part of the Fabric
   API) is what tells Fabric to treat the `assets/` folder as a resource pack.
@@ -100,7 +82,7 @@ displayName = 'Pack as mod'
 ...
 ```
 
-- `modLoader = 'lowcodefml'` is the magic bit: it means "this mod has **no code** and it's
+- `modLoader = 'lowcodefml'` is the magic bit: it means "this mod has no code and it's
   just data files". That's why you don't need to write or compile any Java.
 - `showAsResourcePack` and `showAsDataPack` make the pack appear in the normal Resource
   Pack and Data Pack menus, so players can enable/disable it like any other pack.
@@ -115,8 +97,8 @@ The GitHub Action in `.github/workflows/build.yml` runs whenever you trigger it 
 version number (for example `1.0.0`). It:
 
 1. Copies your folder into a clean `output/` directory.
-2. Replaces every `${VERSION}` in the three ID-card files with the version you typed.
-3. Zips that output up **three different ways**:
+2. Replaces every `${VERSION}` in the meta files with the version you typed.
+3. Zips that output up three different ways:
 
 | File | Contains | Use it for |
 | --- | --- | --- |
@@ -131,18 +113,28 @@ people who prefer the traditional way (or for servers that don't allow mods).
 
 ## Using this template for your own pack
 
-1. **Make a copy** of this folder (or of this repository).
-2. **Put your content in.** Resource-pack stuff (textures, models, sounds, languages) goes
+1. Make a copy of this folder (or of this repository).
+2. Put your content in. Resource-pack stuff (textures, models, sounds, languages) goes
    in `assets/`; data-pack stuff (recipes, loot tables, functions, tags) goes in `data/`.
-3. **Replace `pack.png`** with your own 128×128 icon.
-4. **Edit the three ID-card files** from the section above:
+3. Replace `pack.png` with your own 128×128 icon.
+4. Edit the three meta files from the section above:
    - give your mod a unique `id` / `modId`, a name, author, and description;
-   - remove the `cobblemon` example dependency if you don't need it;
-   - set the `pack_format` numbers for your Minecraft version.
-5. **Run the build.** In GitHub, go to **Actions → Build → Run workflow**, type a version,
+5. Run the build. In GitHub, go to Actions → Build → Run workflow, type a version,
    and let it finish.
-6. **Download the files** from the release it creates (or from the workflow run's
+6. Download the files from the release it creates (or from the workflow run's
    artifacts).
+
+### Using a build.sh linux helper script
+
+Requirements: 7zip
+
+1. Make a copy of this folder (or of this repository).
+2. Put your content in. Resource-pack stuff (textures, models, sounds, languages) goes
+   in `assets/`; data-pack stuff (recipes, loot tables, functions, tags) goes in `data/`.
+3. Replace `pack.png` with your own 128×128 icon.
+4. Edit the three meta files from the section above:
+   - give your mod a unique `id` / `modId`, a name, author, and description;
+5. Run 
 
 You don't need any tools installed on your own computer — GitHub does the zipping for you.
 
@@ -150,15 +142,15 @@ You don't need any tools installed on your own computer — GitHub does the zipp
 
 ## Installing the result
 
-- **Fabric / NeoForge mod JAR:** drop the `.jar` into your game's `mods/` folder and start
+- Fabric / NeoForge mod JAR: drop the `.jar` into your game's `mods/` folder and start
   the game. On NeoForge you can also enable/disable the resource and data halves in their
   respective menus.
-- **Standalone data pack:** put the `.zip` into `world/datapacks/` for each world that
+- Standalone data pack: put the `.zip` into `world/datapacks/` for each world that
   should use it (or your server's `world/datapacks/` folder).
-- **Standalone resource pack:** put the `.zip` into `.minecraft/resourcepacks/` and enable
-  it under **Options → Resource Packs**.
+- Standalone resource pack: put the `.zip` into `.minecraft/resourcepacks/` and enable
+  it under Options → Resource Packs.
 
-Remember: if your content needs *both* halves, use the `.jar` — splitting it into the two
+Remember: if your content needs both halves, use the `.jar` - splitting it into the two
 standalone ZIPs means players must install both.
 
 ---
