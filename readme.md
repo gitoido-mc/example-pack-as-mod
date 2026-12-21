@@ -102,7 +102,7 @@ version number (for example `1.0.0`). It:
 
 | File | Contains | Use it for |
 | --- | --- | --- |
-| `example_pack_as_mod_<version>.jar` | everything — `assets/` **and** `data/` | installing as a mod (Fabric or NeoForge) |
+| `example_pack_as_mod_<version>.jar` | everything| installing as a mod (Fabric or NeoForge) |
 | `example_pack_as_mod_<version>_datapack.zip` | `data/` only (assets removed) | servers or players who only want the data pack |
 | `example_pack_as_mod_<version>_resourcepack.zip` | `assets/` only (data removed) | players who only want the resource pack |
 
