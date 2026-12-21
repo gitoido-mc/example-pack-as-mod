@@ -1,0 +1,22 @@
+modLoader = 'lowcodefml'
+loaderVersion = '[1,)'
+license = 'MIT'
+showAsResourcePack = true
+showAsDataPack = true
+
+[[mods]]
+modId = 'example_pack_as_mod'
+version = '1.0.0'
+displayName = 'Pack as mod'
+description = 'Complete Cobblemon Collection for Cobblemon 1.7.x'
+logoFile = 'pack.png'
+credits = ''
+authors = 'Gito'
+displayURL = 'https://modrinth.com/datapack/cobblemon-journey-mounts'
+
+[[dependencies.example_pack_as_mod]]
+modId = "cobblemon"
+type = "required"
+versionRange = "[1.8.0,)"
+ordering = "AFTER"
+side = "BOTH"

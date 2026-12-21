@@ -1,0 +1,22 @@
+modLoader = 'lowcodefml'
+loaderVersion = '[1,)'
+license = 'MIT'
+showAsResourcePack = true
+showAsDataPack = true
+
+[[mods]]
+modId = 'example_pack_as_mod'
+version = '${VERSION}'
+displayName = 'Pack as mod'
+description = 'Example pack as mod'
+logoFile = 'pack.png'
+credits = ''
+authors = 'Gito'
+displayURL = 'https://tangled.ord/gito.lol/packs/pack-as-mod'
+
+[[dependencies.example_pack_as_mod]]
+modId = "cobblemon"
+type = "required"
+versionRange = "[1.8.0,)"
+ordering = "AFTER"
+side = "BOTH"
