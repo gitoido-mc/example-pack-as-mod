@@ -54,9 +54,9 @@ jobs:
           cp meta/pack.png output/
           cp -r meta/assets output/assets
           cp -r meta/data output/data
-          7z a -tzip example_pack_as_mod_$VERSION.jar -w output/. -xr!.git
-          7z a -tzip example_pack_as_mod_$VERSION_datapack.zip -w output/. -xr!.git -xr!assets
-          7z a -tzip example_pack_as_mod_$VERSION_resourcepack.zip -w output/. -xr!.git -xr!data
+          7z a -tzip example_pack_as_mod_${{github.event.inputs.version}}.jar -w output/. -xr!.git
+          7z a -tzip example_pack_as_mod_${{github.event.inputs.version}}_datapack.zip -w output/. -xr!.git -xr!assets
+          7z a -tzip example_pack_as_mod_${{github.event.inputs.version}}_resourcepack.zip -w output/. -xr!.git -xr!data
 
       - name: Upload Release Assets
         uses: softprops/action-gh-release@v1
