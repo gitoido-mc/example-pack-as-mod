@@ -65,6 +65,6 @@ jobs:
           prerelease: true
           tag_name: "latest"
           files: |
-            example_pack_as_mod_$VERSION.jar
-            example_pack_as_mod_$VERSION_datapack.zip
-            example_pack_as_mod_$VERSION_resourcepack.zip
+            example_pack_as_mod_${{github.event.inputs.version}}.jar
+            example_pack_as_mod_${{github.event.inputs.version}}.zip
+            example_pack_as_mod_${{github.event.inputs.version}}.zip
