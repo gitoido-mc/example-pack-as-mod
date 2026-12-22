@@ -29,7 +29,7 @@ own content into them and the rest stays the same.
 These are the only bits that make a plain pack into a mod. You usually don't need to
 change much here.
 
-### 1. `pack.mcmeta` — Pack meta file
+### 1. `pack.mcmeta` - Pack meta file
 
 ```json
 {
@@ -136,7 +136,7 @@ Requirements: 7zip
    - give your mod a unique `id` / `modId`, a name, author, and description;
 5. Run './build.sh --version=<your version>' in console from the repo root folder
 
-You don't need any tools installed on your own computer — GitHub does the zipping for you.
+You don't need any tools installed on your own computer - GitHub does the zipping for you.
 
 ---
 
@@ -166,12 +166,12 @@ standalone ZIPs means players must install both.
   change `example_pack_as_mod` to something unique.
 - **"I need another mod for it to work."** Add that mod's id to the `depends` list in
   `fabric.mod.json` and a matching `[[dependencies...]]` block in `neoforge.mods.toml`.
-- **"Do I need Fabric API?"** On Fabric, yes — `fabric-resource-loader-v0` comes from
+- **"Do I need Fabric API?"** On Fabric, yes - `fabric-resource-loader-v0` comes from
   Fabric API, so players need Fabric API installed for the resource-pack half to load.
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Do whatever you like with this template, just keep the
+MIT - see [LICENSE](LICENSE). Do whatever you like with this template, just keep the
 copyright notice.
