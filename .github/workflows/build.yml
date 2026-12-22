@@ -66,5 +66,5 @@ jobs:
           tag_name: "latest"
           files: |
             example_pack_as_mod_${{github.event.inputs.version}}.jar
-            example_pack_as_mod_${{github.event.inputs.version}}.zip
-            example_pack_as_mod_${{github.event.inputs.version}}.zip
+            example_pack_as_mod_${{github.event.inputs.version}}_datapack.zip
+            example_pack_as_mod_${{github.event.inputs.version}}_resourcepack.zip
